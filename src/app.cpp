@@ -411,4 +411,10 @@ float App::uiScale() const { return impl_->scale; }
 
 const std::string& App::prefPath() const { return impl_->prefDir; }
 
+bool App::updateTexture(int32_t handle, int width, int height, const uint8_t* rgba) {
+    if (!impl_->view || width <= 0 || height <= 0) return false;
+    return impl_->view->UpdateTexture(handle, 0, 0, static_cast<uint32_t>(width), static_cast<uint32_t>(height), rgba,
+                                      static_cast<size_t>(width) * height * 4);
+}
+
 } // namespace kzapp

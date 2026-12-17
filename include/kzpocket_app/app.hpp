@@ -1,7 +1,7 @@
 // kzpocket-app: PocketJS (kzpocket) の UI で作るアプリのための、小さな SDL3 のホスト
 //
 // App 1 つが、窓・描画・PocketJS の UI (.pkb 1 つ)・メインループを持つ。UI へは次を渡す:
-//   - パッドとキーボードのボタン (決定は ○、戻るは ×。方向キーは押しっぱなしでリピート、左スティックも方向キー)
+//   - パッドとキーボードのボタン (決定は A、戻るは B (SDL のボタンの名前で決める)。方向キーは押しっぱなしでリピート、左スティックも方向キー)
 //   - ポインタ (マウスかタッチ) とホイール
 // UI の論理画面は 480x360 (host/pocket.host.json) で、窓に収まる最大の倍率で拡大する (余りは黒の帯)。
 // 携帯機の 4:3 の画面 (Retroid Pocket Mini 1280x960、RG353M 640x480) ではぴったり収まり、UI の 1 px がおよそ
@@ -13,6 +13,7 @@
 // JS の側は TypeScript のパッケージ (js/) にある。
 #pragma once
 
+#include <cstdint>
 #include <functional>
 #include <memory>
 #include <string>
@@ -68,6 +69,11 @@ public:
     float uiScale() const;
     /// 設定などを置くフォルダ (末尾は区切り文字)
     const std::string& prefPath() const;
+
+    /// UI が作った RGBA の texture (JS の ui.uploadTexture(buf, w, h, 3) の番号) を丸ごと書き換える。
+    /// 動画のコマのように、画素を JS へ渡さずに絵を変えたいときに使う。大きさは作ったときと同じであること。
+    /// メインスレッドで、post / onFrame の中から呼ぶ。失敗 (古い番号・大きさ違い) なら false
+    bool updateTexture(int32_t handle, int width, int height, const uint8_t* rgba);
 
 private:
     struct Impl;
