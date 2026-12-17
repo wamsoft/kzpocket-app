@@ -3,6 +3,8 @@
 SDL3 + [PocketJS](https://github.com/wamsoft/pocketjs) で、パッドで操作する小さなアプリを作るための枠組み。
 携帯ゲーム機型の Linux 機 (Retroid Pocket Mini など) を主な対象にしているが、SDL3 が動く PC でも動く。
 
+> **開発中の仮版です。** API はまだ変わります。確かめているのは Linux (Debian trixie arm64 の携帯機) だけです。
+
 - UI は PocketJS (Solid) で書き、`.pkb` にコンパイルする。描画は kzpocket (QuickJS + glyphware) が SDL_Renderer の上で行う
 - アプリ本体 (C++) と UI は JSON の RPC でやりとりする (`call` / `emit`)
 - パッドの決定・戻るは **刻印** で決める: A と書かれたボタンが決定、B が戻る。
@@ -37,6 +39,9 @@ return app.run();
 
 `handleAsync` の `reply` はどのスレッドから呼んでもよい。`app.post(fn)` で主スレッドに処理を戻せる。
 
+動画のように毎フレーム変わる絵は、UI が `getOps().uploadTexture(空の RGBA, w, h, 3)` で作った texture の番号を
+ホストへ渡し、ホストが `app.updateTexture(handle, w, h, rgba)` で書き換える (画素を JSON で運ばない)。
+
 ### UI 側
 
 ```tsx
@@ -53,8 +58,9 @@ const prefs = createPrefs({ name: "" });   // settings.json に保存される
 
 要るもの: CMake、C++17 のコンパイラ、SDL3、nlohmann-json、bun、
 PocketJS の checkout (文字計測の口を足した fork) と、その SDK (`pocket-sdk`)、glyphware、kzpocket の source。
-既定ではこのリポジトリの隣 (`../pocketjs` `../glyphware` `../kzpocket`) を見る。
-使う版は `cmake/pins.cmake` に書いてある。
+既定ではこのリポジトリの隣 (`../pocketjs` `../glyphware` `../kzpocket`) を見て、無ければ GitHub から取る。
+使う版は `cmake/pins.cmake` に書いてある。pocket-sdk は `KZAPP_POCKET_SDK_DIR` で渡すか、
+渡さなければ PocketJS のソースから作る (bun と cargo が要る)。
 
 ```sh
 tools/build_ui.sh examples/hello/ui            # UI → examples/hello/ui/dist/hello.pkb

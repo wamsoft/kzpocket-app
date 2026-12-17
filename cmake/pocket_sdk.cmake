@@ -1,4 +1,4 @@
-# PocketJS の C SDK を用意する (jsengine の cmake/pocket_sdk.cmake を元にしたもの)
+# PocketJS の C SDK を用意する
 #
 # 探す順:
 #   1. KZAPP_POCKET_SDK_DIR が指す作成済みの SDK
