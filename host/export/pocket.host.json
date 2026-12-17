@@ -1,0 +1,36 @@
+{
+  "format": "pocket-host/2",
+  "id": "kzpocket-app",
+  "platform": "kzpocket-app",
+  "form": "embedded",
+  "cadences": [
+    60
+  ],
+  "display": {
+    "logicalViewports": [
+      [
+        480,
+        360
+      ]
+    ],
+    "presentations": [
+      "native"
+    ],
+    "rasterDensity": 1,
+    "animation": "composited"
+  },
+  "panel": {
+    "primary": [
+      480,
+      360
+    ]
+  },
+  "capabilities": [
+    "input.buttons",
+    "input.pointer",
+    "input.scroll",
+    "text.glyphs.baked",
+    "text.layout.native"
+  ],
+  "hostAbi": 12
+}

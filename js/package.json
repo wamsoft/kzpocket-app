@@ -1,0 +1,9 @@
+{
+  "name": "kzpocket-app",
+  "private": true,
+  "version": "0.1.0",
+  "main": "src/index.ts",
+  "dependencies": {
+    "solid-js": "1.9.14"
+  }
+}
